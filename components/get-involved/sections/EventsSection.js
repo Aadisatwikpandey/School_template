@@ -1,6 +1,8 @@
 // components/get-involved/sections/EventsSection.js
+import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { FaCalendarCheck, FaMapMarkerAlt } from 'react-icons/fa';
+import { eventsService } from '../../../lib/eventsService';
 import { SectionTitle } from '../styles/CommonStyles';
 import {
   EventsContainer,
@@ -15,10 +17,25 @@ import {
   EventButton
 } from '../styles/EventStyles';
 
-// Import directly without using default
-const events = require('../data/eventsData');
-
 export default function EventsSection() {
+  const [events, setEvents] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  // Fetch upcoming events from Firebase
+  useEffect(() => {
+    const fetchEvents = async () => {
+      try {
+        const upcomingEvents = await eventsService.getUpcomingEvents();
+        setEvents(upcomingEvents);
+      } catch (error) {
+        console.error('Error fetching events:', error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchEvents();
+  }, []);
   // Handle event button click to pre-fill contact form
   const handleEventSelect = (event) => {
     // Scroll to contact form
@@ -39,14 +56,23 @@ export default function EventsSection() {
     <>
       <SectionTitle>Upcoming Events</SectionTitle>
       <p>
-        Join us at our upcoming events to learn more about our work, meet our team, 
-        and find opportunities to get involved. These events are great ways to connect 
+        Join us at our upcoming events to learn more about our work, meet our team,
+        and find opportunities to get involved. These events are great ways to connect
         with our community and support our cause.
       </p>
-      
-      <EventsContainer>
-        <EventsGrid>
-          {events.map((event, index) => (
+
+      {loading ? (
+        <div style={{ textAlign: 'center', padding: '2rem' }}>
+          <p>Loading events...</p>
+        </div>
+      ) : events.length === 0 ? (
+        <div style={{ textAlign: 'center', padding: '2rem' }}>
+          <p>No upcoming events at the moment. Check back soon!</p>
+        </div>
+      ) : (
+        <EventsContainer>
+          <EventsGrid>
+            {events.map((event, index) => (
             <EventCard key={index}>
               <EventImage>
                 <EventDate>{event.date}</EventDate>
@@ -91,6 +117,7 @@ export default function EventsSection() {
           ))}
         </EventsGrid>
       </EventsContainer>
+      )}
     </>
   );
 }

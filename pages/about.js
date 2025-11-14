@@ -6,16 +6,16 @@ import styles from '../styles/About.module.css';
 export default function About() {
   const teamMembers = [
     {
-      name: "Dr. John Doe",
+      name: "Ashish Pandey",
       role: "President",
-      bio: "Dr. John Doe has been leading the MITRA Society with a vision to promote education and community development. He has over 20 years of experience in educational leadership.",
-      image: "/images/team/president.jpg"
+      bio: "Ashish Pandey has been leading the MITRA Society with a vision to promote education and community development. He has over 20 years of experience in educational leadership.",
+      image: "/images/team/ashish-pandey.jpeg"
     },
     {
-      name: "Jane Smith",
+      name: "Neetu Pandey",
       role: "Vice President",
-      bio: "Jane Smith is dedicated to advancing the goals of the MITRA Society. She has a background in social work and community outreach.",
-      image: "/images/team/vice-president.jpg"
+      bio: "Neetu Pandey is dedicated to advancing the goals of the MITRA Society. She has a background in social work and community outreach.",
+      image: "/images/team/Neetu pandey.jpeg"
     },
     {
       name: "Emily Johnson",
@@ -34,6 +34,12 @@ export default function About() {
       role: "Head of Community Outreach",
       bio: "Sarah Davis leads the community outreach initiatives, fostering strong relationships with various stakeholders and community members.",
       image: "/images/team/outreach-head.jpg"
+    },
+    {
+      name: "Robert Wilson",
+      role: "Program Director",
+      bio: "Robert Wilson oversees all educational programs and initiatives, ensuring quality standards and continuous improvement in our teaching methodologies.",
+      image: "/images/team/secretary.jpg"
     }
   ];
 
@@ -165,7 +171,7 @@ export default function About() {
           <div className={styles.schoolInfo}>
             <h3 className={styles.schoolTitle}>Our School</h3>
             <p>
-              Sandeepani Gyan Kunj is the flagship educational initiative of MITRA Society. Established in 2010,
+              Sandeepani Gyan Kunj is the flagship educational initiative of MITRA Society. Established in 2013,
               the school provides quality education to children from underprivileged backgrounds in rural areas.
             </p>
             <p>

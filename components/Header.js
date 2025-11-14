@@ -228,14 +228,14 @@ export default function Header() {
         <Nav>
           <Logo>
             <LogoLink href="/">
-              <Image 
-                src="/images/mitra-logo.png" 
-                alt="MITRA Logo" 
-                width={40} 
-                height={40} 
-                style={{ 
+              <Image
+                src="/images/mitra-logo.png"
+                alt="MITRA Logo"
+                width={65}
+                height={65}
+                style={{
                   filter: !scrolled ? 'brightness(1.2)' : 'none' // Make logo brighter on dark background
-                }} 
+                }}
               />
               <LogoText $scrolled={scrolled}>MITRA</LogoText>
             </LogoLink>

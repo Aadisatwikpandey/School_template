@@ -29,7 +29,7 @@ const impactStories = [
       ],
       testimonial: "The training changed my perspective on farming. I now understand how to work with nature rather than against it, and my family's income has doubled as a result.",
       testimonialAuthor: "Gopal, Farmer",
-      image: "/images/story3.jpg"
+      image: "/images/students.jpg"
     }
   ];
   
